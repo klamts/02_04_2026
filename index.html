@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocabulary Learning - Unit 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f7ff;
+    --primary: #2563eb;
+    --primary-light: #dbeafe;
+    --accent: #f59e0b;
+    --accent2: #10b981;
+    --accent3: #ef4444;
+    --accent4: #8b5cf6;
+    --text: #1e293b;
+    --text-light: #64748b;
+    --card: #ffffff;
+    --shadow: 0 4px 24px rgba(37,99,235,0.10);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    color: white;
+    padding: 32px 24px 24px;
+    text-align: center;
+    border-radius: 0 0 32px 32px;
+    box-shadow: 0 8px 32px rgba(37,99,235,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -30px;
+    width: 220px; height: 220px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  header h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+  }
+  header p {
+    font-size: 1.05rem;
+    opacity: 0.85;
+    margin-top: 6px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 20px 16px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .nav-tab {
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    background: white;
+    color: var(--text-light);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-tab.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 16px rgba(37,99,235,0.3);
+    transform: translateY(-2px);
+  }
+  .nav-tab:hover:not(.active) {
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+
+  .part {
+    display: none;
+    padding: 20px 16px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .part.active { display: block; }
+
+  .part-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.6rem;
+    color: var(--primary);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .part-subtitle {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+
+  /* PART 1 */
+  .topic-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px;
+    margin-bottom: 22px;
+    border-left: 5px solid var(--primary);
+    transition: transform 0.2s;
+  }
+  .topic-card:hover { transform: translateY(-2px); }
+  .topic-card:nth-child(1) { border-color: #2563eb; }
+  .topic-card:nth-child(2) { border-color: #10b981; }
+  .topic-card:nth-child(3) { border-color: #f59e0b; }
+  .topic-card:nth-child(4) { border-color: #ef4444; }
+  .topic-card:nth-child(5) { border-color: #8b5cf6; }
+
+  .topic-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .topic-icon {
+    font-size: 2rem;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .topic-icon.blue { background: #dbeafe; }
+  .topic-icon.green { background: #d1fae5; }
+  .topic-icon.yellow { background: #fef3c7; }
+  .topic-icon.red { background: #fee2e2; }
+  .topic-icon.purple { background: #ede9fe; }
+
+  .topic-question {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .topic-img {
+    width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .vocab-item {
+    background: #f8faff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border: 1.5px solid #e0e7ef;
+  }
+  .vocab-word-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .vocab-word {
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--primary);
+  }
+  .vocab-ipa {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-family: monospace;
+  }
+  .audio-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 2px 6px;
+    border-radius: 8px;
+    transition: background 0.15s;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+  }
+  .audio-btn:hover { background: var(--primary-light); }
+  .audio-btn.playing { color: #10b981; animation: pulse 0.8s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+  .viet-toggle-btn {
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1.5px solid var(--primary);
+    background: white;
+    color: var(--primary);
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    transition: all 0.15s;
+    margin-left: auto;
+  }
+  .viet-toggle-btn:hover { background: var(--primary); color: white; }
+  .viet-meaning {
+    display: none;
+    font-size: 0.88rem;
+    color: var(--accent4);
+    font-weight: 700;
+    margin-top: 4px;
+    padding: 4px 8px;
+    background: #f5f3ff;
+    border-radius: 6px;
+  }
+  .viet-meaning.show { display: block; }
+
+  .example-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed #e0e7ef;
+  }
+  .example-text {
+    font-size: 0.93rem;
+    color: var(--text);
+    flex: 1;
+    font-style: italic;
+  }
+
+  /* PART 2 */
+  .match-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .match-item {
+    background: var(--card);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .match-num {
+    width: 34px;
+    height: 34px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .match-q {
+    flex: 1;
+    font-weight: 700;
+    font-size: 0.97rem;
+    min-width: 180px;
+  }
+  .match-select {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 2px solid #e0e7ef;
+    background: #f8faff;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+    flex-shrink: 0;
+  }
+  .match-select:focus { border-color: var(--primary); }
+  .match-item.correct { border-color: var(--accent2); background: #f0fdf4; }
+  .match-item.wrong { border-color: var(--accent3); background: #fff1f2; }
+  .match-answer {
+    display: none;
+    font-size: 0.85rem;
+    color: var(--accent2);
+    font-weight: 700;
+    width: 100%;
+    padding-top: 6px;
+  }
+  .match-answer.show { display: block; }
+
+  .check-btn {
+    margin-top: 18px;
+    padding: 12px 32px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(37,99,235,0.3);
+    transition: all 0.2s;
+    display: block;
+  }
+  .check-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,99,235,0.35); }
+
+  .score-display {
+    margin-top: 12px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--primary);
+    text-align: center;
+  }
+
+  /* PART 3 */
+  .label-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .label-col {
+    background: var(--card);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 16px 12px;
+    text-align: center;
+  }
+  .label-col-header {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    min-height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .label-select {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.82rem;
+    padding: 5px 8px;
+    border-radius: 8px;
+    border: 2px solid #e0e7ef;
+    background: #f8faff;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text);
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .label-select.correct { border-color: var(--accent2); background: #f0fdf4; }
+  .label-select.wrong { border-color: var(--accent3); background: #fff1f2; }
+
+  .label-word-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 6px;
+    border-bottom: 1px dashed #e0e7ef;
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+  .label-word-item:last-child { border-bottom: none; }
+  .label-add-input {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 2px dashed #cbd5e1;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text);
+    margin-top: 6px;
+    outline: none;
+    background: #f8faff;
+    transition: border-color 0.2s;
+  }
+  .label-add-input:focus { border-color: var(--primary); background: white; }
+
+  /* PART 4 */
+  .listen-item {
+    background: var(--card);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    border-left: 4px solid var(--accent);
+  }
+  .listen-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .listen-num {
+    width: 30px;
+    height: 30px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .listen-template {
+    font-weight: 700;
+    font-size: 0.97rem;
+    flex: 1;
+  }
+  .blank-input {
+    display: inline-block;
+    border: none;
+    border-bottom: 2.5px solid var(--primary);
+    background: transparent;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.97rem;
+    color: var(--primary);
+    padding: 2px 4px;
+    width: 110px;
+    outline: none;
+    text-align: center;
+    border-radius: 0;
+  }
+  .blank-input.correct { border-color: var(--accent2); color: var(--accent2); }
+  .blank-input.wrong { border-color: var(--accent3); color: var(--accent3); }
+
+  .answer-reveal {
+    display: none;
+    font-size: 0.88rem;
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: #f0fdf4;
+    border-radius: 10px;
+    border-left: 3px solid var(--accent2);
+  }
+  .answer-reveal.show { display: block; }
+  .answer-reveal .q { font-weight: 800; color: var(--text-light); }
+  .answer-reveal .a { font-weight: 700; color: var(--accent2); }
+
+  /* PART 5 */
+  .tf-item {
+    background: var(--card);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .tf-item.correct { border-color: var(--accent2); background: #f0fdf4; }
+  .tf-item.wrong { border-color: var(--accent3); background: #fff1f2; }
+  .tf-text {
+    flex: 1;
+    font-weight: 700;
+    font-size: 0.97rem;
+    min-width: 200px;
+  }
+  .tf-btns {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .tf-btn {
+    padding: 8px 20px;
+    border-radius: 50px;
+    border: 2px solid #e0e7ef;
+    background: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--text);
+  }
+  .tf-btn:hover { transform: scale(1.05); }
+  .tf-btn.selected-T { background: var(--primary); color: white; border-color: var(--primary); }
+  .tf-btn.selected-F { background: var(--accent3); color: white; border-color: var(--accent3); }
+
+  .result-badge {
+    display: none;
+    font-size: 1.3rem;
+  }
+  .result-badge.show { display: inline; }
+
+  /* Responsive */
+  @media(max-width: 600px) {
+    header h1 { font-size: 1.6rem; }
+    .label-grid { grid-template-columns: 1fr 1fr; }
+    .match-item { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎓 Vocabulary Time!</h1>
+  <p>Unit 1 – Things I Like</p>
+</header>
+
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="showPart(1)">📚 Part 1<br><small>Learn Words</small></button>
+  <button class="nav-tab" onclick="showPart(2)">🔗 Part 2<br><small>Read & Match</small></button>
+  <button class="nav-tab" onclick="showPart(3)">🏷️ Part 3<br><small>Label Lists</small></button>
+  <button class="nav-tab" onclick="showPart(4)">✏️ Part 4<br><small>Fill Blanks</small></button>
+  <button class="nav-tab" onclick="showPart(5)">✅ Part 5<br><small>True/False</small></button>
+</div>
+
+<!-- ===== PART 1 ===== -->
+<div class="part active" id="part1">
+  <div class="part-title">📚 Part 1 – Learn Vocabulary</div>
+  <p class="part-subtitle">Listen, learn words and example sentences. Click 🔊 to hear audio. Click <strong>VN</strong> to see the Vietnamese meaning.</p>
+
+  <!-- TV Show -->
+  <div class="topic-card">
+    <div class="topic-header">
+      <div class="topic-icon blue">📺</div>
+      <div class="topic-question">What's your favorite TV show?</div>
+    </div>
+    <img src="part1/1.jpg" alt="TV Show" class="topic-img" onerror="this.style.display='none'">
+
+    <div class="vocab-item">
+      <div class="vocab-word-row">
+        <span class="vocab-word">TV show</span>
+        <span class="vocab-ipa">/ˌtiː ˈviː ʃoʊ/</span>
+        <button class="audio-btn" onclick="playAudio('part1/1.wav', this)" title="Play audio">🔊</button>
+        <button class="viet-toggle-btn" onclick="toggleViet(this)">VN</button>
+      </div>
+      <div class="viet-meaning">chương trình truyền hình</div>
+      <div class="example-row">
+        <div class="example-text">"What's your favorite TV show?"</div>
+        <button class="audio-btn" onclick="playAudio('part1/2.wav', this)">🔊</button>
+        <button class="viet-toggle-btn" onclick="toggleViet(this)">VN</button>
+      </div>
+      <div class="viet-meaning">Chương trình truyền hình yêu thích của bạn là gì?</div>
+    </div>
+  </div>
+
+  <!-- Hobby -->
+  <div class="topic-card">
+    <div class="topic-header">
+      <div class="topic-icon green">🎨</div>
+      <div class="topic-question">A hobby.</div>
+    </div>
+    <img src="part1/2.jpg" alt="Hobby" class="topic-img" onerror="this.style.display='none'">
+
+    <div class="vocab-item">
+      <div class="vocab-word-row">
+        <span class="vocab-word">hobby</span>
+        <span class="vocab-ipa">/ˈhɒbi/</span>
+        <button class="audio-btn" onclick="playAudio('part1/3.wav', this)">🔊</button>
+        <button class="viet-toggle-btn" onclick="toggleViet(this)">VN</button>
+      </div>
+      <div class="viet-meaning">sở thích</div>
+      <div class="example-row">
+        <div class="example-text">"I love to read books. It's my favorite hobby."</div>
+        <button class="audio-btn" onclick="playAudio('part1/4.wav', this)">🔊</button>
+        <button class="viet-toggle-btn" onclick="toggleViet(this)">VN</button>
+      </div>
+      <div class="viet-meaning">Tôi thích đọc sách. Đó là sở thích yêu thích của tôi.</div>
+    </div>
+
+    <div class="vocab-item">
+      <div class="vocab-word-row">
+        <span class="vocab-word">read</span>
+        <span class="vocab-ipa">/riːd/</span>
+        <button class="audio-btn" onclick="playAudio('part1/15.wav', this)">🔊</button>
+        <button class="viet-toggle-btn" onclick="toggleViet(this)">VN</button>
+      </div>
+      <div class="viet-meaning">đọc</div>
+    </div>
+
+    <div class="vocab-item">
+      <div class="vocab-word-row">
+        <span class="vocab-word">books</span>
+        <span class="vocab-ipa">/bʊks/</span>
+        <button class="audio-btn" onclick="playAudio('part1/16.wav', this)">🔊</button>
+        <button class="viet-toggle-btn" onclick="toggleViet(this)">VN</button>
+      </div>
+      <div class="viet-meaning">những cuốn sách</div>
+    </div>
+  </div>
+
+  <!-- School Subject -->
+  <div class="topic-card">
+    <div class="topic-header">
+      <div class="topic-icon yellow">📖</div>
+      <div class="topic-question">A school subject.</div>
+    </div>
+    <img src="part1/3.jpg" alt="Hobby" class="topic-img" onerror="this.style.display='none'">
+    <div class="vocab-item">
+      <div class="vocab-word-row">
+        <span class="vocab-word">school subject</span>
+        <span class="vocab-ipa">/skuːl ˈsʌbdʒɪkt/</span>
+        <button class="audio-btn" onclick="playAudio('part1/5.wav', this)">🔊</button>
+        <button class="viet-toggle-btn" onclick="toggleViet(this)">VN</button>
+      </div>
+      <div class="viet-meaning">môn học ở trường</div>
+      <div class="example-row">
+        <div class="example-text">"English is the best school subject."</div>
+        <button class="audio-btn" onclick="playAudio('part1/6.wav', this)">🔊</button>
+        <button class="viet-toggle-btn" onclick="toggleViet(this)">VN</button>
+      </div>
+      <div class="viet-meaning">Tiếng Anh là môn học tốt nhất ở trường.</div>
+    </div>
+    <div class="vocab-item">
+      <div class="vocab-word-row">
+        <span class="vocab-word">English</span>
+        <span class="vocab-ipa">/ˈɪŋɡlɪʃ/</span>
+        <button class="audio-btn" onclick="playAudio('part1/19.wav', this)">🔊</button>
+        <button class="viet-toggle-btn" onclick="toggleViet(this)">VN</button>
+      </div>
+      <div class="viet-meaning">Tiếng Anh</div>
+    </div>
+  </div>
+
+  <!-- Sport -->
+  <div class="topic-card">
+    <div class="topic-header">
+      <div class="topic-icon red">🎾</div>
+      <div class="topic-question">A sport.</div>
+    </div>
+    <img src="part1/4.jpg" alt="Hobby" class="topic-img" onerror="this.style.display='none'">
+    <div class="vocab-item">
+      <div class="vocab-word-row">
+        <span class="vocab-word">sport</span>
+        <span class="vocab-ipa">/spɔːrt/</span>
+        <button class="audio-btn" onclick="playAudio('part1/7.wav', this)">🔊</button>
+        <button class="viet-toggle-btn" onclick="toggleViet(this)">VN</button>
+      </div>
+      <div class="viet-meaning">môn thể thao</div>
+      <div class="example-row">
+        <div class="example-text">"Tennis is a wonderful sport. I play every day."</div>
+        <button class="audio-btn" onclick="playAudio('part1/8.wav', this)">🔊</button>
+        <button class="viet-toggle-btn" onclick="toggleViet(this)">VN</button>
+      </div>
+      <div class="viet-meaning">Tennis là một môn thể thao tuyệt vời. Tôi chơi mỗi ngày.</div>
+    </div>
+    <div class="vocab-item">
+      <div class="vocab-word-row">
+        <span class="vocab-word">tennis</span>
+        <span class="vocab-ipa">/ˈtenɪs/</span>
+        <button class="audio-btn" onclick="playAudio('part1/12.wav', this)">🔊</button>
+        <button class="viet-toggle-btn" onclick="toggleViet(this)">VN</button>
+      </div>
+      <div class="viet-meaning">tennis</div>
+    </div>
+    <div class="vocab-item">
+      <div class="vocab-word-row">
+        <span class="vocab-word">wonderful</span>
+        <span class="vocab-ipa">/ˈwʌndəfʊl/</span>
+        <button class="audio-btn" onclick="playAudio('part1/13.wav', this)">🔊</button>
+        <button class="viet-toggle-btn" onclick="toggleViet(this)">VN</button>
+      </div>
+      <div class="viet-meaning">tuyệt vời</div>
+    </div>
+  </div>
+
+  <!-- Writer -->
+  <div class="topic-card">
+    <div class="topic-header">
+      <div class="topic-icon purple">✍️</div>
+      <div class="topic-question">A writer.</div>
+    </div>
+    <img src="part1/5.jpg" alt="Hobby" class="topic-img" onerror="this.style.display='none'">
+    <div class="vocab-item">
+      <div class="vocab-word-row">
+        <span class="vocab-word">writer</span>
+        <span class="vocab-ipa">/ˈraɪtər/</span>
+        <button class="audio-btn" onclick="playAudio('part1/9.wav', this)">🔊</button>
+        <button class="viet-toggle-btn" onclick="toggleViet(this)">VN</button>
+      </div>
+      <div class="viet-meaning">nhà văn</div>
+      <div class="example-row">
+        <div class="example-text">"JK Rowling is a wonderful writer."</div>
+        <button class="audio-btn" onclick="playAudio('part1/10.wav', this)">🔊</button>
+        <button class="viet-toggle-btn" onclick="toggleViet(this)">VN</button>
+      </div>
+      <div class="viet-meaning">JK Rowling là một nhà văn tuyệt vời.</div>
+    </div>
+    <div class="vocab-item">
+      <div class="vocab-word-row">
+        <span class="vocab-word">JK Rowling</span>
+        <span class="vocab-ipa">/ˌdʒeɪ keɪ ˈroʊlɪŋ/</span>
+        <button class="audio-btn" onclick="playAudio('part1/16.wav', this)">🔊</button>
+        <button class="viet-toggle-btn" onclick="toggleViet(this)">VN</button>
+      </div>
+      <div class="viet-meaning">tác giả J.K. Rowling (Harry Potter)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PART 2 ===== -->
+<div class="part" id="part2">
+  <div class="part-title">🔗 Part 2 – Read and Match</div>
+  <p class="part-subtitle">Match each question with the correct answer. Click 🔊 to listen. Then click <strong>Check</strong>.</p>
+
+  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+    <button class="audio-btn" style="background:#dbeafe; padding:8px 14px; border-radius:10px; font-size:0.9rem; font-weight:700; color:var(--primary);" onclick="playAudio('part2/1.wav', this)">🔊 Play All Dialogues</button>
+  </div>
+
+  <div class="match-container" id="matchContainer">
+    <div class="match-item" data-answer="b">
+      <div class="match-num">1</div>
+      <div class="match-q">What's your favorite sport?</div>
+      <button class="audio-btn" onclick="playAudio('part2/1.wav', this)">Q🔊</button>
+      <select class="match-select">
+        <option value="">-- choose --</option>
+        <option value="a">a. I like playing sports and going out with my friends.</option>
+        <option value="b">b. Well, I like tennis. But I think soccer is the best.</option>
+        <option value="c">c. I don't have one. I like all my school subjects.</option>
+        <option value="d">d. She's from India. She's very talented.</option>
+        <option value="e">e. My parents do, too!</option>
+      </select>
+      <button class="audio-btn" onclick="playAudio('part2/2.wav', this)">A🔊</button>
+      <div class="match-answer">✅ Correct: <b>b.</b> Well, I like tennis. But I think soccer is the best.</div>
+    </div>
+
+    <div class="match-item" data-answer="e">
+      <div class="match-num">2</div>
+      <div class="match-q">My parents watch a lot of boring TV shows!</div>
+      <button class="audio-btn" onclick="playAudio('part2/3.wav', this)">Q🔊</button>
+      <select class="match-select">
+        <option value="">-- choose --</option>
+        <option value="a">a. I like playing sports and going out with my friends.</option>
+        <option value="b">b. Well, I like tennis. But I think soccer is the best.</option>
+        <option value="c">c. I don't have one. I like all my school subjects.</option>
+        <option value="d">d. She's from India. She's very talented.</option>
+        <option value="e">e. My parents do, too!</option>
+      </select>
+      <button class="audio-btn" onclick="playAudio('part2/4.wav', this)">A🔊</button>
+      <div class="match-answer">✅ Correct: <b>e.</b> My parents do, too!</div>
+    </div>
+
+    <div class="match-item" data-answer="d">
+      <div class="match-num">3</div>
+      <div class="match-q">Which country is that writer from?</div>
+      <button class="audio-btn" onclick="playAudio('part2/5.wav', this)">Q🔊</button>
+      <select class="match-select">
+        <option value="">-- choose --</option>
+        <option value="a">a. I like playing sports and going out with my friends.</option>
+        <option value="b">b. Well, I like tennis. But I think soccer is the best.</option>
+        <option value="c">c. I don't have one. I like all my school subjects.</option>
+        <option value="d">d. She's from India. She's very talented.</option>
+        <option value="e">e. My parents do, too!</option>
+      </select>
+      <button class="audio-btn" onclick="playAudio('part2/6.wav', this)">A🔊</button>
+      <div class="match-answer">✅ Correct: <b>d.</b> She's from India. She's very talented.</div>
+    </div>
+
+    <div class="match-item" data-answer="a">
+      <div class="match-num">4</div>
+      <div class="match-q">What are your favorite hobbies?</div>
+      <button class="audio-btn" onclick="playAudio('part2/7.wav', this)">A🔊</button>
+      <select class="match-select">
+        <option value="">-- choose --</option>
+        <option value="a">a. I like playing sports and going out with my friends.</option>
+        <option value="b">b. Well, I like tennis. But I think soccer is the best.</option>
+        <option value="c">c. I don't have one. I like all my school subjects.</option>
+        <option value="d">d. She's from India. She's very talented.</option>
+        <option value="e">e. My parents do, too!</option>
+      </select>
+      <button class="audio-btn" onclick="playAudio('part2/8.wav', this)">Q🔊</button>
+      <div class="match-answer">✅ Correct: <b>a.</b> I like playing sports and going out with my friends.</div>
+    </div>
+
+    <div class="match-item" data-answer="c">
+      <div class="match-num">5</div>
+      <div class="match-q">What's your favorite school subject?</div>
+      <button class="audio-btn" onclick="playAudio('part2/9.wav', this)">A🔊</button>
+      <select class="match-select">
+        <option value="">-- choose --</option>
+        <option value="a">a. I like playing sports and going out with my friends.</option>
+        <option value="b">b. Well, I like tennis. But I think soccer is the best.</option>
+        <option value="c">c. I don't have one. I like all my school subjects.</option>
+        <option value="d">d. She's from India. She's very talented.</option>
+        <option value="e">e. My parents do, too!</option>
+      </select>
+      <button class="audio-btn" onclick="playAudio('part2/10.wav', this)">Q🔊</button>
+      <div class="match-answer">✅ Correct: <b>c.</b> I don't have one. I like all my school subjects.</div>
+    </div>
+  </div>
+
+  <button class="check-btn" onclick="checkMatch()">✔ Check Answers</button>
+  <div class="score-display" id="matchScore"></div>
+</div>
+
+<!-- ===== PART 3 ===== -->
+<div class="part" id="part3">
+  <div class="part-title">🏷️ Part 3 – Label the Lists</div>
+  <p class="part-subtitle">Choose the correct label for each column, then add two more examples. Click 🔊 to hear each word.</p>
+
+  <div class="label-grid" id="labelGrid">
+
+    <!-- Col 1 - School Subject -->
+    <div class="label-col">
+      <div class="label-col-header">
+        <select class="label-select" data-answer="school subject" onchange="checkLabel(this)">
+          <option value="">-- label --</option>
+          <option>hobby</option>
+          <option>school subject</option>
+          <option>sport</option>
+          <option>TV show</option>
+          <option>writer</option>
+        </select>
+      </div>
+      <div class="label-word-item">
+        <button class="audio-btn" onclick="playAudio('part3/1.wav', this)">🔊</button> math
+      </div>
+      <div class="label-word-item">
+        <button class="audio-btn" onclick="playAudio('part3/2.wav', this)">🔊</button> science
+      </div>
+      <div class="label-word-item">
+        <button class="audio-btn" onclick="playAudio('part3/3.wav', this)">🔊</button> English
+      </div>
+      <div class="label-word-item">
+        <button class="audio-btn" onclick="playAudio('part3/4.wav', this)">🔊</button> music
+      </div>
+      <input class="label-add-input" placeholder="+ Add example...">
+      <input class="label-add-input" placeholder="+ Add example...">
+    </div>
+
+    <!-- Col 2 - Sport -->
+    <div class="label-col">
+      <div class="label-col-header">
+        <select class="label-select" data-answer="sport" onchange="checkLabel(this)">
+          <option value="">-- label --</option>
+          <option>hobby</option>
+          <option>school subject</option>
+          <option>sport</option>
+          <option>TV show</option>
+          <option>writer</option>
+        </select>
+      </div>
+      <div class="label-word-item">
+        <button class="audio-btn" onclick="playAudio('part3/5.wav', this)">🔊</button> basketball
+      </div>
+      <div class="label-word-item">
+        <button class="audio-btn" onclick="playAudio('part3/6.wav', this)">🔊</button> tennis
+      </div>
+      <div class="label-word-item">
+        <button class="audio-btn" onclick="playAudio('part3/7.wav', this)">🔊</button> soccer
+      </div>
+      <div class="label-word-item">
+        <button class="audio-btn" onclick="playAudio('part3/8.wav', this)">🔊</button> volleyball
+      </div>
+      <input class="label-add-input" placeholder="+ Add example...">
+      <input class="label-add-input" placeholder="+ Add example...">
+    </div>
+
+    <!-- Col 3 - TV show -->
+    <div class="label-col">
+      <div class="label-col-header">
+        <select class="label-select" data-answer="TV show" onchange="checkLabel(this)">
+          <option value="">-- label --</option>
+          <option>hobby</option>
+          <option>school subject</option>
+          <option>sport</option>
+          <option>TV show</option>
+          <option>writer</option>
+        </select>
+      </div>
+      <div class="label-word-item">
+        <button class="audio-btn" onclick="playAudio('part3/9.wav', this)">🔊</button> game show
+      </div>
+      <div class="label-word-item">
+        <button class="audio-btn" onclick="playAudio('part3/10.wav', this)">🔊</button> quiz show
+      </div>
+      <div class="label-word-item">
+        <button class="audio-btn" onclick="playAudio('part3/11.wav', this)">🔊</button> comedy
+      </div>
+      <input class="label-add-input" placeholder="+ Add example...">
+      <input class="label-add-input" placeholder="+ Add example...">
+    </div>
+
+    <!-- Col 4 - Hobby -->
+    <div class="label-col">
+      <div class="label-col-header">
+        <select class="label-select" data-answer="hobby" onchange="checkLabel(this)">
+          <option value="">-- label --</option>
+          <option>hobby</option>
+          <option>school subject</option>
+          <option>sport</option>
+          <option>TV show</option>
+          <option>writer</option>
+        </select>
+      </div>
+      <div class="label-word-item">
+        <button class="audio-btn" onclick="playAudio('part3/12.wav', this)">🔊</button> play the drums
+      </div>
+      <div class="label-word-item">
+        <button class="audio-btn" onclick="playAudio('part3/13.wav', this)">🔊</button> write stories
+      </div>
+      <div class="label-word-item">
+        <button class="audio-btn" onclick="playAudio('part3/14.wav', this)">🔊</button> read books
+      </div>
+      <input class="label-add-input" placeholder="+ Add example...">
+      <input class="label-add-input" placeholder="+ Add example...">
+    </div>
+
+    <!-- Col 5 - Writer -->
+    <div class="label-col">
+      <div class="label-col-header">
+        <select class="label-select" data-answer="writer" onchange="checkLabel(this)">
+          <option value="">-- label --</option>
+          <option>hobby</option>
+          <option>school subject</option>
+          <option>sport</option>
+          <option>TV show</option>
+          <option>writer</option>
+        </select>
+      </div>
+      <div class="label-word-item">
+        <button class="audio-btn" onclick="playAudio('part3/15.wav', this)">🔊</button> J.K. Rowling
+      </div>
+      <div class="label-word-item">
+        <button class="audio-btn" onclick="playAudio('part3/16.wav', this)">🔊</button> Jacqueline Wilson
+      </div>
+      <div class="label-word-item">
+        <button class="audio-btn" onclick="playAudio('part3/17.wav', this)">🔊</button> J.R.R. Tolkien
+      </div>
+      <input class="label-add-input" placeholder="+ Add example...">
+      <input class="label-add-input" placeholder="+ Add example...">
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== PART 4 ===== -->
+<style>
+  .dialogue-card {
+    background: var(--card);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    border-top: 4px solid var(--accent);
+    position: relative;
+  }
+  .dialogue-card:nth-child(2) { border-top-color: #10b981; }
+  .dialogue-card:nth-child(3) { border-top-color: #ef4444; }
+  .dialogue-card:nth-child(4) { border-top-color: #8b5cf6; }
+  .dialogue-card:nth-child(5) { border-top-color: #f59e0b; }
+  .dialogue-card:nth-child(6) { border-top-color: #2563eb; }
+
+  .dialogue-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .dialogue-num {
+    width: 34px; height: 34px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .dialogue-card:nth-child(2) .dialogue-num { background: #10b981; }
+  .dialogue-card:nth-child(3) .dialogue-num { background: #ef4444; }
+  .dialogue-card:nth-child(4) .dialogue-num { background: #8b5cf6; }
+  .dialogue-card:nth-child(5) .dialogue-num { background: #f59e0b; }
+  .dialogue-card:nth-child(6) .dialogue-num { background: #2563eb; }
+
+  .dialogue-title { font-weight: 800; font-size: 1rem; color: var(--text); }
+
+  .bubble-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+  .bubble-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .bubble-avatar.q-avatar { background: #dbeafe; }
+  .bubble-avatar.a-avatar { background: #d1fae5; }
+  .bubble-avatar.r-avatar { background: #fef3c7; }
+
+  .bubble {
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 0.93rem;
+    line-height: 1.5;
+    position: relative;
+    max-width: calc(100% - 50px);
+  }
+  .bubble.q-bubble { background: #dbeafe; color: #1e3a5f; }
+  .bubble.a-bubble { background: #d1fae5; color: #064e3b; }
+  .bubble.r-bubble { background: #fef3c7; color: #78350f; }
+
+  .bubble-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.65;
+    margin-bottom: 3px;
+  }
+  .bubble-text { font-weight: 600; }
+
+  .fill-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    font-weight: 700;
+    font-size: 0.93rem;
+  }
+  .blank-input {
+    display: inline-block;
+    border: none;
+    border-bottom: 2.5px solid var(--primary);
+    background: transparent;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.93rem;
+    color: var(--primary);
+    padding: 2px 4px;
+    width: 120px;
+    outline: none;
+    text-align: center;
+    border-radius: 0;
+    transition: border-color 0.2s;
+  }
+  .blank-input.correct { border-color: var(--accent2); color: var(--accent2); }
+  .blank-input.wrong { border-color: var(--accent3); color: var(--accent3); }
+  .blank-input:focus { border-color: #7c3aed; }
+
+  .answer-reveal {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: #f0fdf4;
+    border-radius: 10px;
+    border-left: 3px solid var(--accent2);
+    font-size: 0.87rem;
+  }
+  .answer-reveal.show { display: block; }
+  .answer-reveal .reveal-q { font-weight: 800; color: #1d4ed8; margin-bottom: 3px; }
+  .answer-reveal .reveal-a { font-weight: 800; color: #059669; margin-bottom: 3px; }
+  .answer-reveal .reveal-r { font-weight: 700; color: #b45309; }
+  .answer-reveal .reveal-key { font-weight: 900; font-size: 0.95rem; color: #059669; }
+</style>
+
+<div class="part" id="part4">
+  <div class="part-title">✏️ Part 4 – Complete the Questions</div>
+  <p class="part-subtitle">Nghe audio và điền từ còn thiếu vào câu hỏi. Sau đó bấm <strong>Check</strong> để kiểm tra. Khi đúng, bạn sẽ thấy toàn bộ hội thoại đầy đủ.</p>
+
+  <div id="listenItems">
+
+    <!-- 1 -->
+    <div class="dialogue-card">
+      <div class="dialogue-header">
+        <div class="dialogue-num">1</div>
+        <div class="dialogue-title">School Subject – Favorite</div>
+        <button class="audio-btn" style="background:#fef3c7;padding:6px 12px;border-radius:10px;font-weight:700;color:#b45309;margin-left:auto;" onclick="playAudio('part4/1.wav',this)">Q🔊 Listen</button>
+        <button class="audio-btn" style="background:#fef3c7;padding:6px 12px;border-radius:10px;font-weight:700;color:#b45309;margin-left:auto;" onclick="playAudio('part4/2.wav',this)">A1🔊 Listen</button>
+        <button class="audio-btn" style="background:#fef3c7;padding:6px 12px;border-radius:10px;font-weight:700;color:#b45309;margin-left:auto;" onclick="playAudio('part4/3.wav',this)">A2🔊 Listen</button>
+      </div>
+
+      <!-- Question bubble with blank -->
+      <div class="bubble-row">
+        <div class="bubble-avatar q-avatar">🧑</div>
+        <div class="bubble q-bubble">
+          <div class="bubble-label">Question</div>
+          <div class="fill-line">
+            What's your favorite
+            <input class="blank-input" data-answer="school subject" placeholder="__________">
+            , Marco?
+          </div>
+        </div>
+      </div>
+
+      <!-- Answer bubble with blank -->
+      <div class="bubble-row">
+        <div class="bubble-avatar a-avatar">👦</div>
+        <div class="bubble a-bubble">
+          <div class="bubble-label">Marco's answer</div>
+          <div class="fill-line">
+            Uh, I like them all. I love
+            <input class="blank-input" data-answer="English" placeholder="______">
+            and science especially, but I think
+            <input class="blank-input" data-answer="math" placeholder="______">
+            is the best.
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-reveal">
+        <div class="reveal-q">🔵 Q: What's your favorite <span class="reveal-key">school subject</span>, Marco?</div>
+        <div class="reveal-a">🟢 A: Uh, I like them all. I love <span class="reveal-key">English</span> and science especially, but I think <span class="reveal-key">math</span> is the best.</div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="dialogue-card">
+      <div class="dialogue-header">
+        <div class="dialogue-num">2</div>
+        <div class="dialogue-title">School Subject – Most Difficult</div>
+        <button class="audio-btn" style="background:#d1fae5;padding:6px 12px;border-radius:10px;font-weight:700;color:#065f46;margin-left:auto;" onclick="playAudio('part4/4.wav',this)">1🔊 Listen</button>
+        <button class="audio-btn" style="background:#d1fae5;padding:6px 12px;border-radius:10px;font-weight:700;color:#065f46;margin-left:auto;" onclick="playAudio('part4/5.wav',this)">2🔊 Listen</button>
+        <button class="audio-btn" style="background:#d1fae5;padding:6px 12px;border-radius:10px;font-weight:700;color:#065f46;margin-left:auto;" onclick="playAudio('part4/6.wav',this)">3🔊 Listen</button>
+      </div>
+
+      <div class="bubble-row">
+        <div class="bubble-avatar q-avatar">🧑</div>
+        <div class="bubble q-bubble">
+          <div class="bubble-label">Question</div>
+          <div class="fill-line">
+            In your opinion, Marco, what is the most
+            <input class="blank-input" data-answer="difficult" placeholder="________">
+            school subject?
+          </div>
+        </div>
+      </div>
+
+      <div class="bubble-row">
+        <div class="bubble-avatar a-avatar">👦</div>
+        <div class="bubble a-bubble">
+          <div class="bubble-label">Marco's answer</div>
+          <div class="fill-line">
+            Uh, I think most subjects are
+            <input class="blank-input" data-answer="easy" placeholder="_____">
+            , but I find
+            <input class="blank-input" data-answer="art" placeholder="___">
+            really difficult. I'm so bad in drawing and painting.
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-reveal">
+        <div class="reveal-q">🔵 Q: In your opinion, Marco, what is the most <span class="reveal-key">difficult</span> school subject?</div>
+        <div class="reveal-a">🟢 A: Uh, I think most subjects are <span class="reveal-key">easy</span>, but I find <span class="reveal-key">art</span> really difficult. I'm so bad in drawing and painting.</div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="dialogue-card">
+      <div class="dialogue-header">
+        <div class="dialogue-num">3</div>
+        <div class="dialogue-title">TV Show – Funny</div>
+        <button class="audio-btn" style="background:#fee2e2;padding:6px 12px;border-radius:10px;font-weight:700;color:#991b1b;margin-left:auto;" onclick="playAudio('part4/7.wav',this)">1🔊 Listen</button>
+        <button class="audio-btn" style="background:#ede9fe;padding:6px 12px;border-radius:10px;font-weight:700;color:#5b21b6;margin-left:auto;" onclick="playAudio('part4/8.wav',this)">2🔊 Listen</button>
+        <button class="audio-btn" style="background:#ede9fe;padding:6px 12px;border-radius:10px;font-weight:700;color:#5b21b6;margin-left:auto;" onclick="playAudio('part4/9.wav',this)">3🔊 Listen</button>
+      </div>
+
+      <div class="bubble-row">
+        <div class="bubble-avatar q-avatar">🧑</div>
+        <div class="bubble q-bubble">
+          <div class="bubble-label">Question</div>
+          <div class="fill-line">
+            Hey, Marco, let's watch TV. What's the name of a
+            <input class="blank-input" data-answer="funny" placeholder="_____">
+            TV show?
+          </div>
+        </div>
+      </div>
+
+      <div class="bubble-row">
+        <div class="bubble-avatar a-avatar">👦</div>
+        <div class="bubble a-bubble">
+          <div class="bubble-label">Marco's answer</div>
+          <div class="fill-line">
+            How about
+            <input class="blank-input" data-answer="Sesame Street" placeholder="____________">
+            ? That's a funny show.
+          </div>
+        </div>
+      </div>
+
+      <div class="bubble-row">
+        <div class="bubble-avatar r-avatar">🧑</div>
+        <div class="bubble r-bubble">
+          <div class="bubble-label">Response</div>
+          <div class="fill-line">
+            Sesame Street? That's for
+            <input class="blank-input" data-answer="little kids" placeholder="__________">
+            .
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-reveal">
+        <div class="reveal-q">🔵 Q: Hey, Marco, let's watch TV. What's the name of a <span class="reveal-key">funny</span> TV show?</div>
+        <div class="reveal-a">🟢 A: How about <span class="reveal-key">Sesame Street</span>? That's a funny show.</div>
+        <div class="reveal-r">🟡 Response: Sesame Street? That's for <span class="reveal-key">little kids</span>.</div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="dialogue-card">
+      <div class="dialogue-header">
+        <div class="dialogue-num">4</div>
+        <div class="dialogue-title">Sport – Coolest</div>
+        <button class="audio-btn" style="background:#ede9fe;padding:6px 12px;border-radius:10px;font-weight:700;color:#5b21b6;margin-left:auto;" onclick="playAudio('part4/10.wav',this)">1🔊 Listen</button>
+        <button class="audio-btn" style="background:#ede9fe;padding:6px 12px;border-radius:10px;font-weight:700;color:#5b21b6;margin-left:auto;" onclick="playAudio('part4/11.wav',this)">2🔊 Listen</button>
+        <button class="audio-btn" style="background:#ede9fe;padding:6px 12px;border-radius:10px;font-weight:700;color:#5b21b6;margin-left:auto;" onclick="playAudio('part4/12.wav',this)">3🔊 Listen</button>
+      </div>
+
+      <div class="bubble-row">
+        <div class="bubble-avatar q-avatar">🧑</div>
+        <div class="bubble q-bubble">
+          <div class="bubble-label">Question</div>
+          <div class="fill-line">
+            Tell me, Marco, what's the
+            <input class="blank-input" data-answer="coolest" placeholder="_______">
+            sport in the world?
+          </div>
+        </div>
+      </div>
+
+      <div class="bubble-row">
+        <div class="bubble-avatar a-avatar">👦</div>
+        <div class="bubble a-bubble">
+          <div class="bubble-label">Marco's answer</div>
+          <div class="fill-line">
+            The coolest sport in the world is
+            <input class="blank-input" data-answer="soccer" placeholder="______">
+            . It's so fast and exciting.
+          </div>
+        </div>
+      </div>
+
+      <div class="bubble-row">
+        <div class="bubble-avatar r-avatar">🧑</div>
+        <div class="bubble r-bubble">
+          <div class="bubble-label">Response</div>
+          <div class="fill-line">
+            No way.
+            <input class="blank-input" data-answer="Volleyball" placeholder="_________">
+            is much cooler than soccer.
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-reveal">
+        <div class="reveal-q">🔵 Q: Tell me, Marco, what's the <span class="reveal-key">coolest</span> sport in the world?</div>
+        <div class="reveal-a">🟢 A: The coolest sport in the world is <span class="reveal-key">soccer</span>. It's so fast and exciting.</div>
+        <div class="reveal-r">🟡 Response: No way. <span class="reveal-key">Volleyball</span> is much cooler than soccer.</div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="dialogue-card">
+      <div class="dialogue-header">
+        <div class="dialogue-num">5</div>
+        <div class="dialogue-title">Hobbies – Two Favorites</div>
+        <button class="audio-btn" style="background:#fef3c7;padding:6px 12px;border-radius:10px;font-weight:700;color:#b45309;margin-left:auto;" onclick="playAudio('part4/13.wav',this)">1🔊 Listen</button>
+        <button class="audio-btn" style="background:#fef3c7;padding:6px 12px;border-radius:10px;font-weight:700;color:#b45309;margin-left:auto;" onclick="playAudio('part4/14.wav',this)">2🔊 Listen</button>
+        <button class="audio-btn" style="background:#fef3c7;padding:6px 12px;border-radius:10px;font-weight:700;color:#b45309;margin-left:auto;" onclick="playAudio('part4/15.wav',this)">3🔊 Listen</button>
+      </div>
+
+      <div class="bubble-row">
+        <div class="bubble-avatar q-avatar">🧑</div>
+        <div class="bubble q-bubble">
+          <div class="bubble-label">Question</div>
+          <div class="fill-line">
+            You
+            <input class="blank-input" data-answer="read" placeholder="____">
+            all the time, Marco. Besides reading, what are two
+            <input class="blank-input" data-answer="hobbies" placeholder="_______">
+            that you enjoy?
+          </div>
+        </div>
+      </div>
+
+      <div class="bubble-row">
+        <div class="bubble-avatar a-avatar">👦</div>
+        <div class="bubble a-bubble">
+          <div class="bubble-label">Marco's answer</div>
+          <div class="fill-line">
+            I like to write
+            <input class="blank-input" data-answer="stories" placeholder="_______">
+            and I play the
+            <input class="blank-input" data-answer="drums" placeholder="_____">
+            every Saturday with a friend.
+          </div>
+        </div>
+      </div>
+
+      <div class="bubble-row">
+        <div class="bubble-avatar r-avatar">🧑</div>
+        <div class="bubble r-bubble">
+          <div class="bubble-label">Response</div>
+          <div class="fill-line">
+            The drums. Wow, that's
+            <input class="blank-input" data-answer="cool" placeholder="____">
+            .
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-reveal">
+        <div class="reveal-q">🔵 Q: You <span class="reveal-key">read</span> all the time, Marco. Besides reading, what are two <span class="reveal-key">hobbies</span> that you enjoy?</div>
+        <div class="reveal-a">🟢 A: I like to write <span class="reveal-key">stories</span> and I play the <span class="reveal-key">drums</span> every Saturday with a friend.</div>
+        <div class="reveal-r">🟡 Response: The drums. Wow, that's <span class="reveal-key">cool</span>.</div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="dialogue-card">
+      <div class="dialogue-header">
+        <div class="dialogue-num">6</div>
+        <div class="dialogue-title">Writer – Most Interesting</div>
+        <button class="audio-btn" style="background:#dbeafe;padding:6px 12px;border-radius:10px;font-weight:700;color:#1d4ed8;margin-left:auto;" onclick="playAudio('part4/16.wav',this)">1🔊 Listen</button>
+        <button class="audio-btn" style="background:#dbeafe;padding:6px 12px;border-radius:10px;font-weight:700;color:#1d4ed8;margin-left:auto;" onclick="playAudio('part4/17.wav',this)">2🔊 Listen</button>
+        <button class="audio-btn" style="background:#dbeafe;padding:6px 12px;border-radius:10px;font-weight:700;color:#1d4ed8;margin-left:auto;" onclick="playAudio('part4/18.wav',this)">3🔊 Listen</button>
+        <button class="audio-btn" style="background:#dbeafe;padding:6px 12px;border-radius:10px;font-weight:700;color:#1d4ed8;margin-left:auto;" onclick="playAudio('part4/19.wav',this)">4🔊 Listen</button>
+        
+      </div>
+
+      <div class="bubble-row">
+        <div class="bubble-avatar q-avatar">🧑</div>
+        <div class="bubble q-bubble">
+          <div class="bubble-label">Question</div>
+          <div class="fill-line">
+            Hi, Marco. I know you love reading, but who's the most
+            <input class="blank-input" data-answer="interesting" placeholder="__________">
+            writer of all?
+          </div>
+        </div>
+      </div>
+
+      <div class="bubble-row">
+        <div class="bubble-avatar a-avatar">👦</div>
+        <div class="bubble a-bubble">
+          <div class="bubble-label">Marco's answer</div>
+          <div class="fill-line">
+            My favorite book is
+            <input class="blank-input" data-answer="Lord of the Rings" placeholder="________________">
+            , and that's by
+            <input class="blank-input" data-answer="Tolkien" placeholder="_______">
+            
+          </div>
+        </div>
+      </div>
+
+      <div class="bubble-row">
+        <div class="bubble-avatar q-avatar">🧑</div>
+        <div class="bubble q-bubble">
+          <div class="bubble-label">Question</div>
+          <div class="fill-line">
+            
+            <input class="blank-input" data-answer="Who" placeholder="__________">"Talking ?
+            
+          </div>
+        </div>
+      </div>
+
+      <div class="bubble-row">
+        <div class="bubble-avatar a-avatar">👦</div>
+        <div class="bubble a-bubble">
+          <div class="bubble-label">Marco's answer</div>
+          <div class="fill-line">
+            No
+            <input class="blank-input" data-answer="T-O-L-K-I-E-N" placeholder="________________">.
+            He's the most interesting writer in the world. You should read his books sometime. You'd like them.
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-reveal">
+        <div class="reveal-q">🔵 Q: Hi, Marco. I know you love reading, but who's the most <span class="reveal-key">interesting</span> writer of all?</div>
+        <div class="reveal-a">🟢 A: My favorite book is <span class="reveal-key">Lord of the Rings</span>, and that's by <span class="reveal-key">Tolkien</span> .</div>
+        <div class="reveal-q">🔵 Q: <span class="reveal-key">Who ?</span> Talking</div>?
+        <div class="reveal-a">🟢 A: No <span class="reveal-key">(T-O-L-K-I-E-N)</span>  . He's the most interesting writer in the world. You should read his books sometime. You'd like them.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="check-btn" onclick="checkPart4()">✔ Check All Answers</button>
+  <div class="score-display" id="part4Score"></div>
+</div>
+
+<!-- ===== PART 5 ===== -->
+<div class="part" id="part5">
+  <div class="part-title">✅ Part 5 – True or False?</div>
+  <p class="part-subtitle">Listen to the audio from Activity 2 again. Choose <strong>T</strong> (True) or <strong>F</strong> (False) for each sentence.</p>
+
+  <div style="margin-bottom:16px;">
+    <button class="audio-btn" style="background:#dbeafe; padding:10px 18px; border-radius:12px; font-size:0.95rem; font-weight:800; color:var(--primary);" onclick="playAudio('part5/1.wav', this)">🔊 Play Audio Again</button>
+  </div>
+
+  <div id="tfItems">
+
+    <div class="tf-item" data-answer="F">
+      <div class="tf-text">1. Marco only likes one school subject.</div>
+      <div class="tf-btns">
+        <button class="tf-btn" onclick="selectTF(this, 'T')">T</button>
+        <button class="tf-btn" onclick="selectTF(this, 'F')">F</button>
+      </div>
+      <span class="result-badge" id="badge0"></span>
+    </div>
+
+    <div class="tf-item" data-answer="T">
+      <div class="tf-text">2. He thinks that most school subjects are easy.</div>
+      <div class="tf-btns">
+        <button class="tf-btn" onclick="selectTF(this, 'T')">T</button>
+        <button class="tf-btn" onclick="selectTF(this, 'F')">F</button>
+      </div>
+      <span class="result-badge" id="badge1"></span>
+    </div>
+
+    <div class="tf-item" data-answer="F">
+      <div class="tf-text">3. Marco's watching a TV show with his sister after school.</div>
+      <div class="tf-btns">
+        <button class="tf-btn" onclick="selectTF(this, 'T')">T</button>
+        <button class="tf-btn" onclick="selectTF(this, 'F')">F</button>
+      </div>
+      <span class="result-badge" id="badge2"></span>
+    </div>
+
+    <div class="tf-item" data-answer="F">
+      <div class="tf-text">4. He's playing sports on Saturday morning.</div>
+      <div class="tf-btns">
+        <button class="tf-btn" onclick="selectTF(this, 'T')">T</button>
+        <button class="tf-btn" onclick="selectTF(this, 'F')">F</button>
+      </div>
+      <span class="result-badge" id="badge3"></span>
+    </div>
+
+    <div class="tf-item" data-answer="F">
+      <div class="tf-text">5. Marco only has two hobbies.</div>
+      <div class="tf-btns">
+        <button class="tf-btn" onclick="selectTF(this, 'T')">T</button>
+        <button class="tf-btn" onclick="selectTF(this, 'F')">F</button>
+      </div>
+      <span class="result-badge" id="badge4"></span>
+    </div>
+
+  </div>
+
+  <button class="check-btn" onclick="checkTF()">✔ Check Answers</button>
+  <div class="score-display" id="tfScore"></div>
+
+  <!-- Answer Key -->
+  <div style="margin-top:20px; background:white; border-radius:14px; padding:18px; box-shadow:var(--shadow);">
+    <div style="font-weight:800; color:var(--primary); margin-bottom:10px;">📋 Answer Key & Explanation</div>
+    <div style="font-size:0.9rem; line-height:1.8;">
+      <p>1. ❌ <b>False</b> – Marco likes all subjects, especially English and science.</p>
+      <p>2. ✅ <b>True</b> – He says "I think most subjects are easy."</p>
+      <p>3. ❌ <b>False</b> – He watches with a <em>friend</em>, not his sister. (Sesame Street)</p>
+      <p>4. ❌ <b>False</b> – He plays the <em>drums</em> on Saturday, not sports.</p>
+      <p>5. ❌ <b>False</b> – He has more than two: reading, writing stories, playing the drums.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---- Navigation ----
+function showPart(n) {
+  document.querySelectorAll('.part').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('part' + n).classList.add('active');
+  document.querySelectorAll('.nav-tab')[n - 1].classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ---- Audio ----
+let currentAudio = null;
+function playAudio(src, btn) {
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+    document.querySelectorAll('.audio-btn.playing').forEach(b => b.classList.remove('playing'));
+  }
+  const audio = new Audio(src);
+  currentAudio = audio;
+  btn.classList.add('playing');
+  audio.play().catch(() => {
+    btn.classList.remove('playing');
+    // Show friendly message if audio not found
+    btn.style.opacity = '0.5';
+    btn.title = 'Audio file not found: ' + src;
+    setTimeout(() => { btn.style.opacity = '1'; }, 1500);
+  });
+  audio.onended = () => btn.classList.remove('playing');
+}
+
+// ---- Vietnamese Toggle ----
+function toggleViet(btn) {
+  // Each btn is directly followed by a .viet-meaning inside the same parent
+  const parent = btn.closest('.vocab-word-row, .example-row');
+  // Find the next sibling .viet-meaning of the parent
+  let el = parent;
+  while (el && el.nextElementSibling) {
+    el = el.nextElementSibling;
+    if (el.classList.contains('viet-meaning')) {
+      el.classList.toggle('show');
+      btn.textContent = el.classList.contains('show') ? 'Ẩn' : 'VN';
+      return;
+    }
+  }
+}
+
+// ---- Part 2 Check ----
+function checkMatch() {
+  const items = document.querySelectorAll('.match-item');
+  let correct = 0;
+  items.forEach(item => {
+    const sel = item.querySelector('.match-select');
+    const answer = item.dataset.answer;
+    const reveal = item.querySelector('.match-answer');
+    item.classList.remove('correct', 'wrong');
+    reveal.classList.remove('show');
+    if (sel.value === answer) {
+      item.classList.add('correct');
+      correct++;
+    } else if (sel.value !== '') {
+      item.classList.add('wrong');
+      reveal.classList.add('show');
+    }
+  });
+  const score = document.getElementById('matchScore');
+  score.textContent = `Score: ${correct} / ${items.length} ${correct === items.length ? '🎉 Perfect!' : ''}`;
+}
+
+// ---- Part 3 Label Check ----
+function checkLabel(sel) {
+  const answer = sel.dataset.answer;
+  sel.classList.remove('correct', 'wrong');
+  if (sel.value === answer) sel.classList.add('correct');
+  else if (sel.value) sel.classList.add('wrong');
+}
+
+// ---- Part 4 Check ----
+function checkPart4() {
+  const inputs = document.querySelectorAll('#listenItems .blank-input');
+  let correct = 0;
+  document.querySelectorAll('#listenItems .answer-reveal').forEach(r => r.classList.remove('show'));
+  inputs.forEach(inp => {
+    const answer = inp.dataset.answer.toLowerCase().trim();
+    const val = inp.value.toLowerCase().trim();
+    inp.classList.remove('correct', 'wrong');
+    if (val === answer) { inp.classList.add('correct'); correct++; }
+    else if (val !== '') { inp.classList.add('wrong'); }
+  });
+  document.querySelectorAll('#listenItems .dialogue-card').forEach(card => {
+    const anyFilled = Array.from(card.querySelectorAll('.blank-input')).some(i => i.value.trim() !== '');
+    const reveal = card.querySelector('.answer-reveal');
+    if (reveal && anyFilled) reveal.classList.add('show');
+  });
+  const score = document.getElementById('part4Score');
+  score.textContent = 'Score: ' + correct + ' / ' + inputs.length + (correct === inputs.length ? ' 🎉 Perfect!' : ' 👍 Keep trying!');
+}
+
+// ---- Part 5 TF ----
+const tfSelections = {};
+function selectTF(btn, val) {
+  const item = btn.closest('.tf-item');
+  const btns = item.querySelectorAll('.tf-btn');
+  btns.forEach(b => { b.classList.remove('selected-T', 'selected-F'); });
+  btn.classList.add('selected-' + val);
+  const idx = Array.from(document.querySelectorAll('.tf-item')).indexOf(item);
+  tfSelections[idx] = val;
+}
+
+function checkTF() {
+  const items = document.querySelectorAll('.tf-item');
+  let correct = 0;
+  items.forEach((item, i) => {
+    const answer = item.dataset.answer;
+    const badge = document.getElementById('badge' + i);
+    item.classList.remove('correct', 'wrong');
+    badge.classList.remove('show');
+    if (tfSelections[i] === answer) {
+      item.classList.add('correct');
+      badge.textContent = '✅';
+      badge.classList.add('show');
+      correct++;
+    } else if (tfSelections[i]) {
+      item.classList.add('wrong');
+      badge.textContent = '❌ (' + answer + ')';
+      badge.classList.add('show');
+    }
+  });
+  document.getElementById('tfScore').textContent =
+    `Score: ${correct} / ${items.length} ${correct === items.length ? '🎉 All correct!' : ''}`;
+}
+</script>
+</body>
+</html>
